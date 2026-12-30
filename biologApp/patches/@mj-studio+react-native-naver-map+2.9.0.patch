@@ -1,0 +1,56 @@
+diff --git a/node_modules/@mj-studio/react-native-naver-map/android/src/main/java/com/mjstudio/reactnativenavermap/mapview/RNCNaverMapView.kt b/node_modules/@mj-studio/react-native-naver-map/android/src/main/java/com/mjstudio/reactnativenavermap/mapview/RNCNaverMapView.kt
+index 40f7571..b1c9921 100644
+--- a/node_modules/@mj-studio/react-native-naver-map/android/src/main/java/com/mjstudio/reactnativenavermap/mapview/RNCNaverMapView.kt
++++ b/node_modules/@mj-studio/react-native-naver-map/android/src/main/java/com/mjstudio/reactnativenavermap/mapview/RNCNaverMapView.kt
+@@ -33,6 +33,7 @@ class RNCNaverMapView(
+ ) : MapView(reactContext, mapOptions) {
+   private var attacherGroup: ViewAttacherGroup? = null
+   private var map: NaverMap? = null
++  private var locationSource: FusedLocationSource? = null
+   val overlays = mutableListOf<RNCNaverMapOverlay<*>>()
+ 
+   private val locationOverlayImageRenderer by lazy {
+@@ -55,9 +56,14 @@ class RNCNaverMapView(
+       }
+ 
+       it.addOnOptionChangeListener {
++        val trackingMode = it.locationTrackingMode
++        locationSource?.setCompassEnabled(
++          trackingMode == LocationTrackingMode.Follow ||
++            trackingMode == LocationTrackingMode.Face,
++        )
+         reactContext.emitEvent(reactTag) { surfaceId, reactTag ->
+           val modeString =
+-            when (it.locationTrackingMode) {
++            when (trackingMode) {
+               LocationTrackingMode.None -> "None"
+               LocationTrackingMode.NoFollow -> "NoFollow"
+               LocationTrackingMode.Follow -> "Follow"
+@@ -193,6 +199,7 @@ class RNCNaverMapView(
+       }
+     }
+     overlays.clear()
++    locationSource = null
+     map = null
+     attacherGroup = null
+     super.onDestroy()
+@@ -214,9 +221,16 @@ class RNCNaverMapView(
+ 
+   fun setupLocationSource() {
+     reactContext.currentActivity?.also { activity ->
+-      val source = FusedLocationSource(activity, 100)
+-      withMap {
+-        it.locationSource = source
++      val source = locationSource ?: FusedLocationSource(activity, 100).also {
++        locationSource = it
++      }
++      withMap { map ->
++        val trackingMode = map.locationTrackingMode
++        source.setCompassEnabled(
++          trackingMode == LocationTrackingMode.Follow ||
++            trackingMode == LocationTrackingMode.Face,
++        )
++        map.locationSource = source
+       }
+     }
+   }

@@ -1,0 +1,10 @@
+package com.biolog.biologserver.auth.google.config;
+
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@ConfigurationProperties(prefix = "app.google")
+public record GoogleAuthProperties(
+        String webClientId,
+        long registrationTokenExpirationSeconds
+) {
+}

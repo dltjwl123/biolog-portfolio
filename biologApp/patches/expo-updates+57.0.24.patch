@@ -1,0 +1,13 @@
+diff --git a/node_modules/expo-updates/android/build.gradle b/node_modules/expo-updates/android/build.gradle
+index 660e49d..6b7c830 100644
+--- a/node_modules/expo-updates/android/build.gradle
++++ b/node_modules/expo-updates/android/build.gradle
+@@ -75,6 +75,8 @@ def reactNativeArchitectures() {
+ }
+ 
+ android {
++  ndkVersion rootProject.ext.ndkVersion
++
+   buildFeatures {
+     buildConfig true
+     prefab true

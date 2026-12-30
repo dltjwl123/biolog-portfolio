@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="초록담 계정과 관련 데이터의 삭제를 요청하는 방법을 안내합니다."
+    />
+    <title>초록담 계정 삭제 안내</title>
+    <link rel="canonical" href="https://example.org/account-deletion/" />
+    <link rel="stylesheet" href="/styles.css?v=20260927" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <nav class="site-nav" aria-label="법적 고지">
+        <a class="brand" href="/account-deletion/" aria-label="초록담 계정 삭제 안내">
+          <img
+            src="/assets/chorokdam-symbol.png"
+            alt=""
+            width="40"
+            height="40"
+          />
+          <span>초록담</span>
+        </a>
+        <a href="/privacy-policy/">개인정보처리방침</a>
+      </nav>
+
+      <article class="card">
+        <p class="eyebrow">ACCOUNT DELETION</p>
+        <h1>계정 및 데이터 삭제 요청</h1>
+        <p class="lead">
+          초록담 앱을 설치하지 않았거나 앱에 로그인할 수 없는 경우에도 가입할 때
+          인증한 복구 이메일과 현재 닉네임으로 계정과 관련 데이터의 삭제를
+          요청할 수 있습니다.
+        </p>
+
+        <section class="section" aria-labelledby="request-process-title">
+          <h2 id="request-process-title">요청 방법</h2>
+          <ol class="steps">
+            <li>
+              현재 닉네임과 가입할 때 인증한 복구 이메일을 입력하고 인증번호를 받습니다.
+            </li>
+            <li>이메일로 받은 6자리 인증번호를 입력해 탈퇴 요청을 접수합니다.</li>
+            <li>요청이 확인되면 계정 접근이 즉시 차단되고 삭제 처리가 시작됩니다.</li>
+            <li>본인 확인이 완료된 날부터 7일 이내에 관련 데이터를 삭제합니다.</li>
+          </ol>
+        </section>
+
+        <section class="section" aria-labelledby="request-form-title">
+          <h2 id="request-form-title">탈퇴 요청</h2>
+          <form class="request-form" data-deletion-form novalidate>
+            <div class="field-group">
+              <label for="nickname">현재 닉네임</label>
+              <input
+                id="nickname"
+                name="nickname"
+                type="text"
+                autocomplete="nickname"
+                minlength="2"
+                maxlength="20"
+                placeholder="현재 닉네임"
+                required
+              />
+              <p class="field-help">
+                초록담에서 현재 사용 중인 닉네임을 입력해 주세요.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="recovery-email">복구 이메일</label>
+              <div class="verification-row">
+                <input
+                  id="recovery-email"
+                  name="recoveryEmail"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  placeholder="name@example.com"
+                  required
+                />
+                <button class="secondary-button" type="button" data-send-code>
+                  인증번호 받기
+                </button>
+              </div>
+              <p class="field-help">
+                가입할 때 인증한 복구 이메일을 입력해 주세요. 계정 정보의 일치 여부와
+                관계없이 동일한 안내가 표시됩니다.
+              </p>
+            </div>
+
+            <div class="verification-fields" data-verification-fields hidden>
+              <div class="field-group">
+                <label for="verification-code">인증번호</label>
+                <input
+                  id="verification-code"
+                  name="verificationCode"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  minlength="6"
+                  maxlength="6"
+                  placeholder="6자리 숫자"
+                  required
+                />
+              </div>
+
+              <label class="consent-row">
+                <input name="agreedToDeletion" type="checkbox" required />
+                <span>계정과 관련 데이터의 삭제를 요청하며 되돌릴 수 없음을 확인했습니다.</span>
+              </label>
+
+              <button class="request-button" type="submit" data-submit-request>
+                탈퇴 요청 접수하기
+              </button>
+            </div>
+
+            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="section" aria-labelledby="deletion-scope-title">
+          <h2 id="deletion-scope-title">삭제되는 데이터</h2>
+          <ul class="data-list">
+            <li>계정 및 로그인 정보</li>
+            <li>닉네임, 소개, 프로필 사진 등 프로필 정보</li>
+            <li>관찰 기록과 해당 기록에 업로드한 이미지</li>
+            <li>관찰 의견, 동의 이력, 알림과 푸시 토큰</li>
+          </ul>
+          <p class="notice">
+            법령 준수, 보안, 부정 이용 방지 또는 분쟁 대응을 위해 일부 정보를 보관해야
+            하는 경우 신고·제재 기록은 익명화하여 3년, 비식별 삭제 처리 증빙은
+            1년 보관한 뒤 삭제합니다.
+          </p>
+        </section>
+
+      </article>
+    </main>
+
+    <script src="/config.js?v=20260927"></script>
+    <script src="/app.js?v=20260927"></script>
+  </body>
+</html>

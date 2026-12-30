@@ -1,0 +1,138 @@
+diff --git a/node_modules/expo-apple-authentication/ios/AppleAuthenticationExceptions.swift b/node_modules/expo-apple-authentication/ios/AppleAuthenticationExceptions.swift
+index b4d01e7..e8d4711 100644
+--- a/node_modules/expo-apple-authentication/ios/AppleAuthenticationExceptions.swift
++++ b/node_modules/expo-apple-authentication/ios/AppleAuthenticationExceptions.swift
+@@ -1,55 +1,55 @@
+ import AuthenticationServices
+ import ExpoModulesCore
+ 
+-final class InvalidScopeException: GenericException<Int> {
++final class InvalidScopeException: GenericException<Int>, @unchecked Sendable {
+   override var reason: String {
+     "Invalid Apple authentication scope: \(param)"
+   }
+ }
+ 
+-final class InvalidOperationException: GenericException<Int> {
++final class InvalidOperationException: GenericException<Int>, @unchecked Sendable {
+   override var reason: String {
+     "Invalid type of Apple authentication operation: \(param)"
+   }
+ }
+ 
+-final class RequestCanceledException: Exception {
++final class RequestCanceledException: Exception, @unchecked Sendable {
+   override var reason: String {
+     "The user canceled the authorization attempt"
+   }
+ }
+ 
+-final class InvalidResponseException: Exception {
++final class InvalidResponseException: Exception, @unchecked Sendable {
+   override var reason: String {
+     "The authorization request received an invalid response"
+   }
+ }
+ 
+-final class RequestNotHandledException: Exception {
++final class RequestNotHandledException: Exception, @unchecked Sendable {
+   override var reason: String {
+     "The authorization request wasn’t handled"
+   }
+ }
+ 
+-final class RequestFailedException: Exception {
++final class RequestFailedException: Exception, @unchecked Sendable {
+   override var reason: String {
+     "The authorization attempt failed"
+   }
+ }
+ 
+-final class RequestNotInteractiveException: Exception {
++final class RequestNotInteractiveException: Exception, @unchecked Sendable {
+   override var reason: String {
+     "The authorization request isn’t interactive"
+   }
+ }
+ 
+-final class RequestUnknownException: Exception {
++final class RequestUnknownException: Exception, @unchecked Sendable {
+   override var reason: String {
+     "The authorization attempt failed for an unknown reason"
+   }
+ }
+ 
+-final class RequestMatchedExcludedCredentialException: Exception {
++final class RequestMatchedExcludedCredentialException: Exception, @unchecked Sendable {
+   override var reason: String {
+     "This request matched an excluded credential"
+   }
+@@ -73,7 +73,7 @@ func exceptionForAuthorizationError(_ error: ASAuthorizationError) -> Exception
+   case .matchedExcludedCredential:
+     return RequestMatchedExcludedCredentialException()
+   #endif
+-  @unknown default:
++  default:
+     return RequestUnknownException()
+   }
+ }
+diff --git a/node_modules/expo-apple-authentication/ios/AppleAuthenticationRequest.swift b/node_modules/expo-apple-authentication/ios/AppleAuthenticationRequest.swift
+index d933f9c..da50578 100644
+--- a/node_modules/expo-apple-authentication/ios/AppleAuthenticationRequest.swift
++++ b/node_modules/expo-apple-authentication/ios/AppleAuthenticationRequest.swift
+@@ -50,12 +50,12 @@ final class AppleAuthenticationRequest: NSObject, ASAuthorizationControllerPrese
+     let credential = authorization.credential as? ASAuthorizationAppleIDCredential
+     let response: AuthenticationResponse = [
+       "fullName": nameComponentsToDict(credential?.fullName),
+-      "email": credential?.email,
+-      "user": credential?.user,
++      "email": credential?.email as Any,
++      "user": credential?.user as Any,
+       "realUserStatus": realUserStatusToInt(credential?.realUserStatus),
+-      "state": credential?.state,
+-      "authorizationCode": dataToString(credential?.authorizationCode),
+-      "identityToken": dataToString(credential?.identityToken)
++      "state": credential?.state as Any,
++      "authorizationCode": dataToString(credential?.authorizationCode) as Any,
++      "identityToken": dataToString(credential?.identityToken) as Any
+     ]
+ 
+     callback?(response, nil)
+@@ -81,8 +81,12 @@ final class AppleAuthenticationRequest: NSObject, ASAuthorizationControllerPrese
+   // MARK: - ASAuthorizationControllerPresentationContextProviding
+ 
+   func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+-    guard let window = UIApplication.shared.keyWindow else {
+-      fatalError("Unable to present authentication modal because UIApplication.shared.keyWindow is not available")
++    let activeScenes: [UIWindowScene] = UIApplication.shared.connectedScenes
++      .compactMap { $0 as? UIWindowScene }
++      .filter { $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive }
++    let windows: [UIWindow] = activeScenes.flatMap { $0.windows }
++    guard let window = windows.first(where: { $0.isKeyWindow }) else {
++      fatalError("Unable to present authentication modal because an active scene window is not available")
+     }
+     return window
+   }
+diff --git a/node_modules/expo-apple-authentication/ios/AppleAuthenticationUtils.swift b/node_modules/expo-apple-authentication/ios/AppleAuthenticationUtils.swift
+index 15dc825..2d00ae1 100644
+--- a/node_modules/expo-apple-authentication/ios/AppleAuthenticationUtils.swift
++++ b/node_modules/expo-apple-authentication/ios/AppleAuthenticationUtils.swift
+@@ -63,12 +63,12 @@ func operationFromInt(_ int: Int) throws -> ASAuthorization.OpenIDOperation {
+ 
+ func nameComponentsToDict(_ nameComponents: PersonNameComponents?) -> [String: Any] {
+   return [
+-    "namePrefix": nameComponents?.namePrefix,
+-    "nameSuffix": nameComponents?.nameSuffix,
+-    "givenName": nameComponents?.givenName,
+-    "middleName": nameComponents?.middleName,
+-    "familyName": nameComponents?.familyName,
+-    "nickname": nameComponents?.nickname
++    "namePrefix": nameComponents?.namePrefix as Any,
++    "nameSuffix": nameComponents?.nameSuffix as Any,
++    "givenName": nameComponents?.givenName as Any,
++    "middleName": nameComponents?.middleName as Any,
++    "familyName": nameComponents?.familyName as Any,
++    "nickname": nameComponents?.nickname as Any
+   ]
+ }
+ 
